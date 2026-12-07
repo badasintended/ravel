@@ -214,7 +214,9 @@ open class JavaRemapper : JvmRemapper<PsiJavaFile>({ it as? PsiJavaFile }) {
                 }
 
                 nonFqnClassNames[newRefName] = newJvmClassName
-                write { pClassRefId.replace(factory.createIdentifier(newRefName)) }
+                write {
+                    pClassRefId.replace(factory.createIdentifier(newRefName))
+                }
 
                 if (!isQualified && pRef.parent !is PsiImportStatement && pTarget.containingFile != pFile && !importedClasses.contains(className)) {
                     importedClasses.add(className)

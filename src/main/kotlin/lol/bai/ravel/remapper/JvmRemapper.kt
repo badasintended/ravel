@@ -23,7 +23,9 @@ abstract class JvmRemapper<F : PsiClassOwner>(
     protected abstract val collectImports: Stage
 
     private val pDummies by global("jvm.pDummies") { mutableMapOf<String, PsiElement>() }
-    protected fun resolveReference(pRef: PsiJavaCodeReferenceElement): PsiElement? {
+    protected fun resolveReference(pRef: PsiJavaCodeReferenceElement?): PsiElement? {
+        if (pRef == null) return null
+
         val resolved = pRef.resolve()
         if (resolved != null) return resolved
 
@@ -128,14 +130,14 @@ abstract class JvmRemapper<F : PsiClassOwner>(
                         val bounds = cls.extendsList.referencedTypes
                         if (bounds.isEmpty()) return "java/lang/Object"
 
-                        val ref = resolveReference(bounds.first().psiContext as PsiJavaCodeReferenceElement)
+                        val ref = resolveReference(bounds.first().psiContext as? PsiJavaCodeReferenceElement?)
                         return jvmName(ref as PsiClass)
                     }
 
                     return cls.jvmName
                 }
 
-                val ref = resolveReference(psiContext as PsiJavaCodeReferenceElement)
+                val ref = resolveReference(psiContext as? PsiJavaCodeReferenceElement?)
                 val name = jvmName(ref as PsiClass)
                 "L${name};"
             }
