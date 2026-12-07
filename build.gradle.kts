@@ -1,6 +1,5 @@
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
-import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.kohsuke.github.GitHubBuilder
 import java.nio.file.Files
@@ -37,10 +36,7 @@ dependencies {
     testImplementation(libs.opentest4j)
 
     intellijPlatform {
-        create {
-            type = IntelliJPlatformType.IntellijIdeaCommunity
-            version = libs.versions.intellij.idea
-        }
+        intellijIdea(libs.versions.intellij.idea)
 
         // https://plugins.jetbrains.com/docs/intellij/plugin-dependencies.html
         bundledPlugin("com.intellij.java")
